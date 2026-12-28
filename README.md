@@ -12,7 +12,7 @@ pnpm과 Turborepo 기반 동아리 웹사이트 모노레포.
 
 ## 시작하기
 
-로컬 개발은 Node.js 26.8.1(Current)과 pnpm 12.3.4를 사용한다. Vercel 배포는 Node.js 24.x를 사용하며, `package.json`은 Node 24 이상 27 미만을 허용한다. `.node-version`, `package.json`과 `pnpm-lock.yaml`에 실행 환경과 의존성을 기록한다.
+로컬 개발은 Node.js 26.8.1(Current)과 pnpm 12.30.1을 사용한다. Vercel 배포는 Node.js 24.x를 사용하며, `package.json`은 Node 24 이상 27 미만을 허용한다. `.node-version`, `package.json`과 `pnpm-lock.yaml`에 실행 환경과 의존성을 기록한다.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -40,7 +40,7 @@ pnpm build
 
 - web/admin은 Next.js App Router, api는 NestJS를 사용한다. 전체 TypeScript에 `strict: true`를 적용한다.
 - UI는 shadcn CLI 4.21.0의 preset `b5cjpD6W2`와 `--template next --monorepo --pointer`로 생성했다. 두 웹 앱은 `@comit/ui/components/button`과 공통 CSS를 사용한다.
-- 컴포넌트 추가는 `pnpm dlx shadcn@4.21.0 add button --cwd apps/web`처럼 실행한다. `components.json`이 공통 UI 패키지를 가리킨다.
+- 컴포넌트 추가는 `pnpm dlx shadcn@4.24.1 add button --cwd apps/web`처럼 실행한다. `components.json`이 공통 UI 패키지를 가리킨다.
 - `~/`는 저장소 루트, `@/`는 해당 앱 또는 패키지 디렉터리 루트다. API의 예는 `@/src/app.module`이다. 앱 간 소스를 직접 참조하지 않고, 공통 코드는 `@comit/*` 공개 exports로 가져온다.
 - Next.js는 tsconfig alias를 사용하고 API는 TypeScript 및 webpack에서 같은 alias를 해석한다.
 - Prettier가 import를 Node 내장 → 외부 패키지 → `@comit/*` → `~/` → `@/` → 상대 경로 순으로 정렬한다. 그룹 사이에 빈 줄을 두며 부수효과 import 순서는 보존한다.

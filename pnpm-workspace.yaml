@@ -18,3 +18,9 @@ saveExact: true
 # Preserve the version already installed and verified by task 0001.
 minimumReleaseAgeExclude:
   - "lucide-react@1.42.0"
+
+# @prisma/config 6.19.3 pins vulnerable versions of these two packages.
+# Remove when Prisma is upgraded to a release with patched versions.
+overrides:
+  "@prisma/config>deepmerge-ts": "8.0.3"
+  "@prisma/config>effect": "3.22.6"
