@@ -3,7 +3,7 @@ FROM node:26.8.1-bookworm-slim AS base
 RUN apt-get update \
     && apt-get install -y --no-install-recommends openssl ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
-    && npm install --global pnpm@12.3.4
+    && npm install --global pnpm@12.30.1
 WORKDIR /app
 
 FROM base AS build

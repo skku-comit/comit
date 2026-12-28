@@ -19,7 +19,7 @@
 
 로컬 Node 버전은 `.node-version`의 26.8.1, Cloudtype 이미지도 26.8.1을 사용한다.
 Vercel은 현재 Node 24 / 22를 지원하므로 두 프론트 프로젝트에서 **24.x**를 선택한다.
-루트 `engines.node`는 Node 24 이상 27 미만을 허용한다. pnpm은 모든 환경에서 **12.3.4**다.
+루트 `engines.node`는 Node 24 이상 27 미만을 허용한다. pnpm은 모든 환경에서 **12.30.1**이다.
 [Vercel 지원 런타임](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)
 
 ## 2. Cloudtype API
@@ -81,7 +81,7 @@ docker run --rm --env-file apps/api/.env -e HOST=0.0.0.0 -p 3002:3002 comit-api
 | Output Directory | Next.js 기본값                   | Next.js 기본값                     |
 
 Root Directory 설정의 **Include source files outside of the Root Directory in the Build Step**을 활성화해서 `packages/ui`와 `packages/contracts`를 포함한다.
-루트의 `packageManager` 버전을 사용하도록 두 프로젝트에 `ENABLE_EXPERIMENTAL_COREPACK=1`을 설정한다. 설치 로그에서 pnpm 12.3.4인지 확인한다.
+루트의 `packageManager` 버전을 사용하도록 두 프로젝트에 `ENABLE_EXPERIMENTAL_COREPACK=1`을 설정한다. 설치 로그에서 pnpm 12.30.1인지 확인한다.
 [모노레포 설정](https://vercel.com/docs/monorepos/monorepo-faq), [패키지 관리자 설정](https://vercel.com/docs/package-managers)
 
 각 프로젝트의 **Production** 환경에 아래 값을 등록한다.
